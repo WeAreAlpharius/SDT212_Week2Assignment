@@ -16,10 +16,18 @@ def letter_grade(average):
 def student_average(student):
     """Return one student's average score, rounded to two decimals."""
     scores = student["scores"]
+    if not scores:
+        return None
     return round(sum(scores) / len(scores), 2)
 
 
 def class_average(roster):
     """Return the average of the students' averages, rounded to two decimals."""
-    averages = [student_average(student) for student in roster.values()]
+    averages = [
+        average
+        for student in roster.values()
+        if (average := student_average(student)) is not None
+    ]
+    if not averages:
+        return None
     return round(sum(averages) / len(averages), 2)
