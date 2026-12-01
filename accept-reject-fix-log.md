@@ -1,43 +1,25 @@
 # Week 2 · Accept / reject / fix log
 
-**Name:** <Danylo Mintii>
-**Date:** <2026-09-04>
+**Name:** Danylo Mintii
+**Date:** 2026-09-04
 
 ## Issue
-- **Issue claimed:** <#number, title from the seeded repo>
-- **What the fix should change:** <one line>
-- **Existing test that confirms it:** <test name / file>
-- **Branch:** <branch name>
+- **Issue claimed:** 3, Averages crash for a student with no recorded scores
+- **What the fix should change:** line 18, 24, 25.
+- **Existing test that confirms it:** <`tests/test_grading.py::test_averages_handle_students_with_no_recorded_scores`
+- **Branch:** week02-issue3
 
 ---
 
 ## Log entries (one per agent action)
 
 ### Action 1
-- **Agent action:** <what you asked the agent to do, and what it did>
-- **Files changed:** <paths touched>
-- **Your explanation (teach-back):** <what changed and why it works, in your own words>
-- **Evidence / test result:** <test name + pass/fail, or run output>
-- **Decision:** <accept | reject | fix>
-- **Follow-up prompt:** <the re-prompt you sent if you rejected or fixed, or "none">
-
-### Action 2
-- **Agent action:** <...>
-- **Files changed:** <...>
-- **Your explanation (teach-back):** <...>
-- **Evidence / test result:** <...>
-- **Decision:** <accept | reject | fix>
-- **Follow-up prompt:** <...>
-
-### Action 3
-- **Agent action:** <...>
-- **Files changed:** <...>
-- **Your explanation (teach-back):** <...>
-- **Evidence / test result:** <...>
-- **Decision:** <accept | reject | fix>
-- **Follow-up prompt:** <...>
-
-> Add more entries as needed. At least one entry must carry a full teach-back (what changed, why it works, the passing-test/run evidence).
+- **Agent action:** I described problem and expected behavior, agent provided modifications.
+- **Files changed:** `grading.py`
+- **Your explanation (teach-back):** Agent added check for empty scores in `student_average` and checks for None score and empty `averages` in `class_averages`.
+- **Evidence / test result:** `test_averages_handle_students_with_no_recorded_scores()` pass, output: .  [100%] 1 passed in 0.03s
+- **Decision:** accept
+- **Follow-up prompt:** "none"
 
 ---
 
